@@ -1,30 +1,34 @@
 # WOVO LOVE — Landing Page Prototype
 
-A public-facing **landing-page prototype** for WOVO LOVE, a relationship product built around intentional connection, privacy, and thoughtful interaction.
+The public landing-page implementation for **WOVO LOVE**, a privacy-focused mobile relationship product designed and developed end to end by **Sunny Kumar**.
 
-> **Scope:** This repository contains the standalone landing-page implementation. It is **not** the full WOVO LOVE mobile application, backend, or production release.
+> **Scope:** This repository contains only the standalone landing-page prototype. The React Native mobile application, messaging backend, PostgreSQL infrastructure, and private product source are **not** included here. The broader product remains in development; this is not a public launch announcement.
 
 ## Product direction
 
-The landing page explores a calm, editorial presentation for a relationship platform designed around meaningful introductions rather than an endless swipe feed. It uses an intentionally warm visual system, responsive layouts, and lightweight interactive presentation.
+WOVO LOVE focuses on intentional connection, privacy, considered onboarding, and relationship-aware interactions rather than an endless swipe feed. This landing prototype uses an editorial visual system, responsive layouts, and lightweight browser interactions.
 
-## Technology
+## Technologies in this repository
 
 - HTML, CSS, JavaScript
-- Responsive page layouts and typography
-- Browser-based visual interaction
+- Responsive layouts and typography
+- Browser-based interactions
 
 ## View locally
 
-1. Clone this repository.
+1. Clone the repository.
 2. Open `index.html` in a modern browser.
 
-No application credentials or private backend access are required to inspect the public landing-page source.
+No private credentials or backend access are required.
 
-## Engineering context
+## Broader engineering context (private application)
 
-The broader WOVO LOVE work also involved React Native/Expo, TypeScript, backend and privacy architecture, lifecycle rules, accessibility, and testing. **That application source is private and is not included here.** This page should not be treated as evidence that every planned product capability is shipped.
+I independently developed the larger WOVO LOVE system using **React Native, Expo, TypeScript/Deno, Supabase Edge Functions, and PostgreSQL**. Its development-stage engineering includes authenticated APIs, transactional and relationship-aware authorization, private text/voice/moderated-photo messaging, idempotency and ordering, asynchronous notification processing, account-lifecycle rules, and safety-worker recovery testing.
+
+These are **broader-project** engineering details, not functionalities implemented in this standalone landing-page repository. No high-scale production traffic or public app launch is claimed.
+
+[Full engineering case notes](https://github.com/sunnykumar-dev-105/sunnykumar-dev-105/blob/main/BACKEND_ENGINEERING.md#wovo-love--messaging-and-reliability)
 
 ## Contact
 
-[Sunny Kumar on GitHub](https://github.com/sunnykumar-dev-105) · [LinkedIn](https://www.linkedin.com/in/sunny-kumar105) · [Email](mailto:sunny.builds.dev@gmail.com)
+[GitHub profile](https://github.com/sunnykumar-dev-105) · [LinkedIn](https://www.linkedin.com/in/sunny-kumar-b64900275) · [Email](mailto:sunny.builds.dev@gmail.com)
