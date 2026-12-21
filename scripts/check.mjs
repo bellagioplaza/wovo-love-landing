@@ -9,7 +9,8 @@ for(const page of pages){
  assert.match(text,/<meta name="robots" content="noindex,nofollow">/)
  assert.doesNotMatch(text,/aria-hidden="true">\?<|<span>\? 2026|preview \? public/,'avoid corrupted symbols')
  assert.equal((text.match(/<h1>/g)||[]).length,1)
- assert.doesNotMatch(text,/<script|<form|src="https?:|href="https?:\/\/(?!www\.wovo\.love\/)/i)
+ assert.equal((text.match(/<script defer src="\/site\.js"><\/script>/g)||[]).length,1)
+ assert.doesNotMatch(text.replace(/<script defer src="\/site\.js"><\/script>/g,''),/<script|<form|src="https?:|href="https?:\/\/(?!www\.wovo\.love\/)/i)
  for(const m of text.matchAll(/(?:href|src)="(\/[^"]*)"/g)){
    const url=new URL(m[1],'https://www.wovo.love')
    let target=resolve('dist','.'+url.pathname)
