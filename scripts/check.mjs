@@ -26,6 +26,11 @@ for(const page of pages){
 }
 for(const page of ['privacy','terms','community-guidelines'])assert.match(readFileSync(join('dist',page,'index.html'),'utf8'),/Draft for company and counsel review/)
 assert.match(readFileSync('dist/account-deletion/index.html','utf8'),/Request deletion assistance/)
+assert.match(readFileSync('dist/safety/index.html','utf8'),/href="\/support\/#account-or-safety-help"/)
+const support=readFileSync('dist/support/index.html','utf8')
+assert.match(support,/mailto:ap@bellagioplaza\.com\?subject=WOVO%20safety%20or%20account%20assistance/)
+assert.match(support,/If you do not have an account/)
+assert.match(support,/Dedicated monitoring and verification/)
 assert.match(readFileSync('dist/robots.txt','utf8'),/Disallow: \/\s*$/)
 assert.match(readFileSync('dist/_headers','utf8'),/Content-Security-Policy: default-src 'none'/)
 console.log('PASS eight pages, routes, local assets, metadata, draft policy gates and account-deletion assistance link.')
