@@ -1,7 +1,7 @@
 import { createServer } from 'node:http'
 import { existsSync, readFileSync, statSync } from 'node:fs'
 import { extname, join, resolve, sep } from 'node:path'
-const root=resolve('dist'), port=Number(process.argv[2]??5189)
+const root=resolve('dist'), port=Number(process.argv[2]??5195)
 const types={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'application/javascript; charset=utf-8','.jpg':'image/jpeg','.woff2':'font/woff2','.png':'image/png','.txt':'text/plain; charset=utf-8'}
 const headers=Object.fromEntries(readFileSync(join(root,'_headers'),'utf8').split(/\r?\n/).filter(line=>line.startsWith('  ')).map(line=>{const i=line.indexOf(':');return [line.slice(0,i).trim(),line.slice(i+1).trim()]}))
 createServer((req,res)=>{

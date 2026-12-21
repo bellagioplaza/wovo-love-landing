@@ -40,7 +40,20 @@ if (journey) {
   list.setAttribute('role', 'tablist');
   list.setAttribute('aria-label', 'Connection journey');
   list.setAttribute('aria-orientation', 'vertical');
+  const stepper = document.querySelector('.journey-stepper');
+  const prev = stepper.querySelector('[data-step-prev]');
+  const next = stepper.querySelector('[data-step-next]');
+  const count = stepper.querySelector('[data-step-count]');
+  let current = 0;
+  stepper.hidden = false;
+  prev.addEventListener('click', () => select(current - 1, true));
+  next.addEventListener('click', () => select(current + 1, true));
   function select(index, focus = false) {
+    if (index < 0 || index >= tabs.length) return;
+    current = index;
+    prev.disabled = index === 0;
+    next.disabled = index === tabs.length - 1;
+    count.textContent = `Stage ${index + 1} of ${tabs.length}`;
     tabs.forEach((tab, i) => {
       const active = index === i;
       tab.setAttribute('aria-selected', String(active));
@@ -66,6 +79,23 @@ if (journey) {
       if (event.key === 'End') next = tabs.length - 1;
       if (next !== undefined) { event.preventDefault(); select(next, true); }
     });
+  });
+  panels.forEach(panel => {
+    const demo = panel.querySelector('[data-demo]');
+    if (!demo) return;
+    const choices = Array.from(demo.querySelectorAll('button'));
+    const output = demo.querySelector('.demo-answer');
+    const screen = panel.querySelector('[data-demo-screen]');
+    const choose = button => {
+      choices.forEach(choice => choice.setAttribute('aria-pressed', String(choice === button)));
+      output.textContent = button.dataset.demoCopy;
+      if (screen) screen.textContent = button.dataset.demoPreview;
+      panel.classList.remove('demo-changed');
+      requestAnimationFrame(() => panel.classList.add('demo-changed'));
+    };
+    demo.hidden = false;
+    choices.forEach(button => button.addEventListener('click', () => choose(button)));
+    choose(choices[0]);
   });
   select(0);
 }

@@ -11,6 +11,10 @@ for(const page of pages){
  assert.equal((text.match(/<h1>/g)||[]).length,1)
  assert.equal((text.match(/<script defer src="\/site\.js"><\/script>/g)||[]).length,1)
  assert.doesNotMatch(text.replace(/<script defer src="\/site\.js"><\/script>/g,''),/<script|<form|src="https?:|href="https?:\/\/(?!www\.wovo\.love\/)/i)
+ assert.ok(text.includes('<link rel="canonical" href="https://www.wovo.love/'+(page?page+'/':'')+'">'),page+' canonical URL')
+ for(const match of text.matchAll(/srcset="([^"]+)"/g)) for(const candidate of match[1].split(',')) {
+   const asset=candidate.trim().split(/\s+/)[0];assert.ok(asset.startsWith('/')&&existsSync(resolve('dist','.'+asset)),page+' srcset '+asset)
+ }
  for(const m of text.matchAll(/(?:href|src)="(\/[^"]*)"/g)){
    const url=new URL(m[1],'https://www.wovo.love')
    let target=resolve('dist','.'+url.pathname)
