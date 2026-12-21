@@ -1,0 +1,26 @@
+import { strict as assert } from 'node:assert'
+import { existsSync, readFileSync, statSync } from 'node:fs'
+import { join, resolve } from 'node:path'
+const pages=['','safety','support','privacy','terms','community-guidelines','account-deletion','availability']
+for(const page of pages){
+ const text=readFileSync(join('dist',page,'index.html'),'utf8')
+ assert.match(text,/<title>[^<]+<\/title>/)
+ assert.match(text,/<meta name="description" content="[^"]+">/)
+ assert.match(text,/<meta name="robots" content="noindex,nofollow">/)
+ assert.doesNotMatch(text,/aria-hidden="true">\?<|<span>\? 2026|preview \? public/,'avoid corrupted symbols')
+ assert.equal((text.match(/<h1>/g)||[]).length,1)
+ assert.doesNotMatch(text,/<script|<form|src="https?:|href="https?:\/\/(?!www\.wovo\.love\/)/i)
+ for(const m of text.matchAll(/(?:href|src)="(\/[^"]*)"/g)){
+   const url=new URL(m[1],'https://www.wovo.love')
+   let target=resolve('dist','.'+url.pathname)
+   assert.ok(existsSync(target),page+': '+m[1])
+   if(statSync(target).isDirectory())target=join(target,'index.html')
+   assert.ok(existsSync(target),page+': '+m[1])
+   if(url.hash)assert.ok(readFileSync(target,'utf8').includes('id="'+url.hash.slice(1)+'"'))
+ }
+}
+for(const page of ['privacy','terms','community-guidelines'])assert.match(readFileSync(join('dist',page,'index.html'),'utf8'),/Draft for company and counsel review/)
+assert.match(readFileSync('dist/account-deletion/index.html','utf8'),/Request deletion assistance/)
+assert.match(readFileSync('dist/robots.txt','utf8'),/Disallow: \/\s*$/)
+assert.match(readFileSync('dist/_headers','utf8'),/Content-Security-Policy: default-src 'none'/)
+console.log('PASS eight pages, routes, local assets, metadata, draft policy gates and account-deletion assistance link.')

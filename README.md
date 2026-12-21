@@ -1,34 +1,18 @@
-# WOVO LOVE — Landing Page Prototype
+# WOVO Love ? private V1 website preview
 
-The public landing-page implementation for **WOVO LOVE**, a privacy-focused mobile relationship product designed and developed end to end by **Sunny Kumar**.
+This branch continues the company-owned standalone landing prototype at 76d580d. It is a static, dependency-free site for www.wovo.love with separate pages for the connection journey, safety, support, privacy, terms, community guidelines, account deletion and availability. Brand typography and the knot artwork are reused from the established WOVO design. Fonts are served locally with the included licenses.
 
-> **Scope:** This repository contains only the standalone landing-page prototype. The React Native mobile application, messaging backend, PostgreSQL infrastructure, and private product source are **not** included here. The broader product remains in development; this is not a public launch announcement.
+## Verify and preview
 
-## Product direction
+- Node 22 or newer: `npm run build`, then `npm test`.
+- `npm run preview` serves only localhost:5188 with the actual preview headers.
+- Browser tests: installed Chrome and the pinned Playwright 1.65.1 / axe-core Playwright 4.14.1 tools. Set `WOVO_BROWSER_TOOL_ROOT` to the existing Admin release checkout containing those dependencies, or install the same pinned tools into local node_modules and omit this variable. Run `node scripts/check-browser.mjs`. Tests cover every page at 1440, 390 and 320 pixels, WCAG 2.2 AA checks, no external requests, layout and delivery of headers. Local screenshots are ignored.
+- All links are real routes. The account-deletion assistance mailto opens the company contact with a neutral request; it never requests personal data or deletes an account. Actual in-app account deletion uses the existing authenticated workflow.
 
-WOVO LOVE focuses on intentional connection, privacy, considered onboarding, and relationship-aware interactions rather than an endless swipe feed. This landing prototype uses an editorial visual system, responsive layouts, and lightweight browser interactions.
+## Review and hosting
 
-## Technologies in this repository
+The repository was public before this work. This preview branch stays local. Do not publish drafts or push this branch to the public remote. The build currently contains noindex/nofollow and robots disallow, no analytics, no external calls, no forms and a strict CSP. For external company review use an access-restricted preview on company infrastructure. No public deployment has been performed.
 
-- HTML, CSS, JavaScript
-- Responsive layouts and typography
-- Browser-based interactions
+Before public release: confirm the company entity/contact information from the existing prototype; obtain counsel-approved Privacy Policy, Terms, Community Guidelines, safety wording (and jurisdiction-specific biometric notice/retention rules where required), effective dates, approved active intake mailboxes and a secure ownership-verification workflow for deletion-assistance requests. Replace the preview policy drafts with authorized text. Confirm actual Apple/Google availability and use store links only once verified. Remove preview indexing restrictions only from approved public content, generate a canonical sitemap, and re-run the same tests.
 
-## View locally
-
-1. Clone the repository.
-2. Open `index.html` in a modern browser.
-
-No private credentials or backend access are required.
-
-## Broader engineering context (private application)
-
-I independently developed the larger WOVO LOVE system using **React Native, Expo, TypeScript/Deno, Supabase Edge Functions, and PostgreSQL**. Its development-stage engineering includes authenticated APIs, transactional and relationship-aware authorization, private text/voice/moderated-photo messaging, idempotency and ordering, asynchronous notification processing, account-lifecycle rules, and safety-worker recovery testing.
-
-These are **broader-project** engineering details, not functionalities implemented in this standalone landing-page repository. No high-scale production traffic or public app launch is claimed.
-
-[Full engineering case notes](https://github.com/sunnykumar-dev-105/sunnykumar-dev-105/blob/main/BACKEND_ENGINEERING.md#wovo-love--messaging-and-reliability)
-
-## Contact
-
-[GitHub profile](https://github.com/sunnykumar-dev-105) · [LinkedIn](https://www.linkedin.com/in/sunny-kumar-b64900275) · [Email](mailto:sunny.builds.dev@gmail.com)
+Host the static `dist` directory on a company-owned HTTPS static hosting account that honors `_headers` and directory index routes. Confirm registrar/DNS ownership for www.wovo.love and redirect the apex only after owner approval. Verify CSP, HSTS, HTTPS, stable legal/support URLs, support and account-deletion intake, and deployed hashes. Keep the original accepted release artifact available for rollback. No privileged WOVO configuration or member database belongs in this site.
